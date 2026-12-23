@@ -101,6 +101,8 @@ def check_shopping_list_entry(request: CheckShoppingListEntryRequest):
 
         entry.is_checked = request.checked
 
+        entry.last_updated_at = datetime.now(timezone.utc)
+
         shopping_list_entry_dao.save(entry)
 
         shopping_list = shopping_list_dao.get_by_id(entry.shopping_list.id)
